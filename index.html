@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3x3 MORRAZO - Cangas do Morrazo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, .nav-link {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .group-card:hover, .product-card:hover, .location-card:hover, .mvp-card:hover, .sponsor-card:hover {
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        .star-rating i {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-rating i:hover, .star-rating i.active {
+            color: #ea580c;
+        }
+        .mvp-card.selected {
+            border-color: #ea580c;
+            background-color: #fff7ed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-black text-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-basketball-ball text-orange-500 text-2xl"></i>
+                    <span class="text-xl font-bold tracking-tighter uppercase">3x3 MORRAZO</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="#inicio" class="hover:text-orange-500 transition">Inicio</a>
+                    <a href="#inscripciones" class="hover:text-orange-500 transition">Inscripción</a>
+                    <a href="#premios" class="hover:text-orange-500 transition">Premios</a>
+                    <a href="#sedes" class="hover:text-orange-500 transition">Sedes</a>
+                    <a href="#tienda" class="hover:text-orange-500 transition">Tienda</a>
+                    <a href="#turismo" class="hover:text-orange-500 transition">Turismo</a>
+                    <a href="#patrocinadores" class="hover:text-orange-500 transition">Patrocinadores</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-40 hidden flex flex-col items-center justify-center space-y-8 text-white text-2xl uppercase">
+        <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+        <a href="#inscripciones" onclick="toggleMenu()">Inscripción</a>
+        <a href="#premios" onclick="toggleMenu()">Premios</a>
+        <a href="#sedes" onclick="toggleMenu()">Sedes</a>
+        <a href="#tienda" onclick="toggleMenu()">Merchandising</a>
+        <a href="#turismo" onclick="toggleMenu()">Turismo</a>
+        <a href="#patrocinadores" onclick="toggleMenu()">Patrocinadores</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg h-screen flex items-center justify-center text-center text-white px-4">
+        <div>
+            <h1 class="text-6xl md:text-9xl font-bold mb-4 tracking-tighter">3x3 MORRAZO</h1>
+            <p class="text-xl md:text-3xl mb-2 font-light italic">Sábado 25 de Julio de 2026</p>
+            <p class="text-lg mb-8 max-w-2xl mx-auto text-orange-400 font-bold uppercase tracking-widest">CATEGORÍA SÉNIOR | CANGAS DO MORRAZO</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#inscripciones" class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full font-bold transition text-lg shadow-lg">INSCRIBIR EQUIPO (30€)</a>
+                <a href="#premios" class="bg-white text-black hover:bg-gray-200 px-8 py-4 rounded-full font-bold transition text-lg shadow-lg">CONSULTAR PREMIOS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inscripciones -->
+    <section id="inscripciones" class="py-20 bg-orange-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-2 uppercase tracking-tighter text-black">Inscripción de Equipo</h2>
+                <div class="inline-block bg-orange-600 text-white px-8 py-2 rounded-full font-bold text-3xl shadow-xl mb-4">
+                    30€ / EQUIPO
+                </div>
+            </div>
+            
+            <form id="regForm" class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-orange-100">
+                <div class="mb-8">
+                    <label class="block text-sm font-bold mb-3 uppercase text-gray-700">Nombre del Equipo</label>
+                    <input type="text" placeholder="Ej: Triple Amenaza" required class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-orange-500 outline-none bg-gray-50 text-lg">
+                </div>
+                <div class="mb-10">
+                    <h3 class="font-bold mb-6 border-b pb-2 uppercase text-orange-600 tracking-wider text-xl">Ficha de Jugadores</h3>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Jugador 1 (Capitán/a)" required class="w-full bg-gray-50 p-4 rounded-xl outline-none border focus:border-orange-500">
+                        <input type="text" placeholder="Jugador 2" required class="w-full bg-gray-50 p-4 rounded-xl outline-none border focus:border-orange-500">
+                        <input type="text" placeholder="Jugador 3" required class="w-full bg-gray-50 p-4 rounded-xl outline-none border focus:border-orange-500">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-black text-white py-6 rounded-2xl font-bold hover:bg-orange-600 transition-all uppercase tracking-widest text-xl shadow-lg">
+                    Confirmar Inscripción
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Premios -->
+    <section id="premios" class="py-20 bg-white text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 uppercase tracking-tighter">Premios del Torneo</h2>
+            <div class="flex flex-col md:flex-row items-end justify-center gap-6 max-w-4xl mx-auto">
+                <div class="w-full bg-gray-100 p-8 rounded-t-3xl border-t-4 border-gray-400">
+                    <h3 class="font-bold text-xl mb-2 text-gray-600">2º PUESTO</h3>
+                    <p class="text-4xl font-black">40€</p>
+                </div>
+                <div class="w-full bg-orange-500 p-12 rounded-t-3xl border-t-8 border-orange-700 text-white transform scale-110 shadow-2xl z-10">
+                    <i class="fas fa-crown text-4xl mb-4"></i>
+                    <h3 class="font-black text-2xl mb-2 italic">CAMPEONES</h3>
+                    <p class="text-6xl font-black tracking-tighter">70€</p>
+                </div>
+                <div class="w-full bg-orange-100 p-8 rounded-t-3xl border-t-4 border-orange-300">
+                    <h3 class="font-bold text-xl mb-2 text-orange-800">3º PUESTO</h3>
+                    <p class="text-4xl font-black text-orange-600">30€</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sedes -->
+    <section id="sedes" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4 uppercase italic">Sedes Oficiales</h2>
+                <div class="h-1 w-24 bg-orange-600 mx-auto mt-4"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <a href="https://www.google.com/maps/search/?api=1&query=R.+de+Antonio+Nores,+16,+36940+Cangas" target="_blank" class="location-card bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100 flex items-start gap-6 group">
+                    <div class="bg-orange-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:bg-black transition-colors">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black uppercase mb-2">Pista 1 y 2</h3>
+                        <p class="text-gray-600 mb-4">R. de Antonio Nores, 16, Cangas</p>
+                        <span class="text-orange-600 font-bold uppercase text-xs tracking-widest">Ver en mapa</span>
+                    </div>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Parque+Infantil+Dr.+Pereiro+Francés+Cangas" target="_blank" class="location-card bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100 flex items-start gap-6 group">
+                    <div class="bg-orange-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:bg-black transition-colors">
+                        <i class="fas fa-location-arrow text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black uppercase mb-2">Pista 3 y 4</h3>
+                        <p class="text-gray-600 mb-4">Parque Infantil Dr. Pereiro Francés</p>
+                        <span class="text-orange-600 font-bold uppercase text-xs tracking-widest">Ver en mapa</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merchandising -->
+    <section id="tienda" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4 uppercase italic">Merchandising Oficial</h2>
+                <div class="h-1 w-24 bg-orange-600 mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-card bg-gray-800 rounded-3xl overflow-hidden border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Camiseta" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold uppercase">Camiseta 3x3</h3>
+                        <p class="text-orange-500 font-black text-xl mt-2">18.00€</p>
+                    </div>
+                </div>
+                <div class="product-card bg-gray-800 rounded-3xl overflow-hidden border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Sudadera" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold uppercase">Sudadera Elite</h3>
+                        <p class="text-orange-500 font-black text-xl mt-2">35.00€</p>
+                    </div>
+                </div>
+                <div class="product-card bg-gray-800 rounded-3xl overflow-hidden border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=600&q=80" alt="Balón" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold uppercase">Balón Oficial</h3>
+                        <p class="text-orange-500 font-black text-xl mt-2">25.00€</p>
+                    </div>
+                </div>
+                <div class="product-card bg-gray-800 rounded-3xl overflow-hidden border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1580906853203-f493cea9ff28?auto=format&fit=crop&w=600&q=80" alt="Pantalón" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold uppercase">Pantalón Chándal</h3>
+                        <p class="text-orange-500 font-black text-xl mt-2">22.00€</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Turismo -->
+    <section id="turismo" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="bg-white p-10 rounded-[3rem] shadow-xl flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-black mb-6 uppercase">Explora Cangas</h2>
+                    <p class="text-gray-600 text-lg mb-8">Disfruta de las playas, la gastronomía y el ambiente gallego entre partidos.</p>
+                    <a href="https://cangas.gal/es/areas/turismo" target="_blank" class="bg-orange-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-all inline-block">Guía Turística</a>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="h-32 bg-gray-200 rounded-2xl bg-cover" style="background-image: url('https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=400&q=80')"></div>
+                    <div class="h-32 bg-gray-200 rounded-2xl bg-cover" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80')"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Normativa -->
+    <section id="normativa" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="bg-black text-white p-12 rounded-[2.5rem] shadow-2xl">
+                <h2 class="text-3xl font-black mb-4 uppercase italic">Reglamento FEB 3x3</h2>
+                <p class="text-gray-400 mb-8">El torneo sigue las reglas oficiales de la FIBA/FEB para la modalidad 3x3.</p>
+                <a href="https://yobasket.es/images/docs/reglamento3x3feb.pdf" target="_blank" class="bg-white text-black px-10 py-4 rounded-2xl font-bold hover:bg-orange-500 hover:text-white transition-all inline-block">Descargar Normativa PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Votación MVP -->
+    <section id="votacion-mvp" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4 uppercase italic">Votación MVP</h2>
+                <p class="text-gray-600">Elige al jugador más destacado del torneo.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'Héctor Arroyo')">
+                    <h3 class="text-sm font-bold uppercase">Héctor Arroyo</h3>
+                </div>
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'Hugo Álvarez')">
+                    <h3 class="text-sm font-bold uppercase">Hugo Álvarez</h3>
+                </div>
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'Iago Álvarez')">
+                    <h3 class="text-sm font-bold uppercase">Iago Álvarez</h3>
+                </div>
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'James Harden')">
+                    <h3 class="text-sm font-bold uppercase">James Harden</h3>
+                </div>
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'Pau Gasol')">
+                    <h3 class="text-sm font-bold uppercase">Pau Gasol</h3>
+                </div>
+                <div class="mvp-card border-2 border-gray-100 p-4 rounded-3xl text-center cursor-pointer" onclick="selectMVP(this, 'Michael Jordan')">
+                    <h3 class="text-sm font-bold uppercase">Michael Jordan</h3>
+                </div>
+            </div>
+            <div class="text-center">
+                <button id="btnVoteMVP" disabled class="bg-gray-400 text-white px-12 py-4 rounded-2xl font-bold uppercase shadow-lg">Emitir Voto</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Encuesta Experiencia -->
+    <section id="encuesta" class="py-20 bg-orange-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black uppercase mb-4">¿Qué te ha parecido el evento?</h2>
+                <p class="text-gray-600">Tu opinión nos ayuda a mejorar para la próxima edición.</p>
+            </div>
+            <form id="surveyForm" class="bg-white p-10 rounded-[2rem] shadow-xl space-y-10">
+                <!-- Valoración General -->
+                <div class="text-center">
+                    <label class="block text-sm font-bold uppercase mb-4 tracking-widest text-orange-600">Valoración General</label>
+                    <div class="star-rating text-3xl text-gray-300">
+                        <i class="fas fa-star" data-value="1"></i>
+                        <i class="fas fa-star" data-value="2"></i>
+                        <i class="fas fa-star" data-value="3"></i>
+                        <i class="fas fa-star" data-value="4"></i>
+                        <i class="fas fa-star" data-value="5"></i>
+                    </div>
+                </div>
+
+                <!-- Preguntas Específicas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center space-y-3">
+                        <i class="fas fa-music text-orange-500 text-xl"></i>
+                        <label class="block text-xs font-bold uppercase text-gray-700">Música y Sonido</label>
+                        <select class="w-full p-3 bg-gray-50 border rounded-xl text-sm outline-none focus:border-orange-500">
+                            <option>Excelente</option>
+                            <option selected>Muy buena</option>
+                            <option>Normal</option>
+                            <option>Mejorable</option>
+                        </select>
+                    </div>
+                    <div class="text-center space-y-3">
+                        <i class="fas fa-users text-orange-500 text-xl"></i>
+                        <label class="block text-xs font-bold uppercase text-gray-700">Ambiente Social</label>
+                        <select class="w-full p-3 bg-gray-50 border rounded-xl text-sm outline-none focus:border-orange-500">
+                            <option>Excelente</option>
+                            <option selected>Muy bueno</option>
+                            <option>Normal</option>
+                            <option>Mejorable</option>
+                        </select>
+                    </div>
+                    <div class="text-center space-y-3">
+                        <i class="fas fa-clipboard-check text-orange-500 text-xl"></i>
+                        <label class="block text-xs font-bold uppercase text-gray-700">Organización</label>
+                        <select class="w-full p-3 bg-gray-50 border rounded-xl text-sm outline-none focus:border-orange-500">
+                            <option>Impecable</option>
+                            <option selected>Bien organizada</option>
+                            <option>Normal</option>
+                            <option>Mejorable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <textarea rows="3" placeholder="¿Tienes alguna sugerencia sobre la música o el ambiente?" class="w-full p-6 border rounded-2xl bg-gray-50 outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                <button type="submit" class="w-full bg-orange-600 text-white py-5 rounded-2xl font-bold uppercase hover:bg-black transition-colors shadow-lg">Enviar Encuesta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PATROCINADORES -->
+    <section id="patrocinadores" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- GRUPO 1: Patrocinadores Principales -->
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-4 uppercase italic tracking-tighter">Patrocinadores Principales</h2>
+                <p class="text-orange-600 font-bold tracking-widest uppercase text-sm mb-12">Entidades colaboradoras</p>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 items-center px-4">
+                    <div class="sponsor-card group flex flex-col items-center">
+                        <div class="h-24 w-full flex items-center justify-center p-4 bg-gray-50 rounded-2xl group-hover:bg-orange-50 transition-colors">
+                            <img src="https://cangas.gal/templates/cangasturismo/images/logo_cangas_turismo.png" alt="Concello de Cangas" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h4 class="mt-4 font-bold uppercase text-[10px] tracking-widest text-gray-400">Concello de Cangas</h4>
+                    </div>
+                    <div class="sponsor-card group flex flex-col items-center">
+                        <div class="h-24 w-full flex items-center justify-center p-4 bg-gray-50 rounded-2xl group-hover:bg-orange-50 transition-colors">
+                            <img src="https://fegaba.com/images/logos/logo_fegaba.png" alt="FEGABA" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h4 class="mt-4 font-bold uppercase text-[10px] tracking-widest text-gray-400">FEGABA</h4>
+                    </div>
+                    <div class="sponsor-card group flex flex-col items-center">
+                        <div class="h-24 w-full flex items-center justify-center p-4 bg-gray-50 rounded-2xl group-hover:bg-orange-50 transition-colors">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Ence_Logo.png" alt="ENCE" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.src='https://via.placeholder.com/200x100?text=ENCE'">
+                        </div>
+                        <h4 class="mt-4 font-bold uppercase text-[10px] tracking-widest text-gray-400">ENCE</h4>
+                    </div>
+                    <div class="sponsor-card group flex flex-col items-center">
+                        <div class="h-24 w-full flex items-center justify-center p-4 bg-gray-50 rounded-2xl group-hover:bg-orange-50 transition-colors">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Froiz_logo.svg" alt="FROIZ" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h4 class="mt-4 font-bold uppercase text-[10px] tracking-widest text-gray-400">FROIZ</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 2: Más Patrocinadores -->
+            <div class="border-t border-gray-100 pt-20">
+                <div class="text-center">
+                    <h3 class="text-2xl font-black mb-12 uppercase italic text-gray-400">Y gracias a nuestros colaboradores locales</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">BAR OBELIX</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">IL POPOLO</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">LA PEPITA</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors text-center">BAR O GHATO DO MAR</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors text-center uppercase">Restaurante La Habana</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">CARNICERÍA SOLE</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">N1 ZAPATILLAS</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors text-center">DEPORTES SOLIÑO</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center group">
+                            <span class="font-bold text-gray-600 group-hover:text-orange-600 transition-colors">BAR BRASILEIRINHO</span>
+                        </div>
+                        <div class="bg-orange-600 p-6 rounded-2xl shadow-lg flex items-center justify-center text-white cursor-pointer hover:bg-black transition-colors">
+                            <span class="font-black text-[10px] uppercase text-center">+ TU NEGOCIO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <i class="fas fa-basketball-ball text-orange-500 text-2xl"></i>
+                <span class="text-xl font-bold uppercase">3x3 MORRAZO</span>
+            </div>
+            <p class="text-gray-500 text-sm italic">Cangas do Morrazo, Pontevedra | 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMenu() { mobileMenu.classList.toggle('hidden'); }
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Estrellas
+        const stars = document.querySelectorAll('.star-rating i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const val = this.getAttribute('data-value');
+                stars.forEach(s => {
+                    s.classList.toggle('active', s.getAttribute('data-value') <= val);
+                    s.classList.toggle('fas', s.getAttribute('data-value') <= val);
+                    s.classList.toggle('far', s.getAttribute('data-value') > val);
+                });
+            });
+        });
+
+        // MVP Selection
+        let selectedPlayer = null;
+        function selectMVP(card, name) {
+            document.querySelectorAll('.mvp-card').forEach(c => c.classList.remove('selected', 'border-orange-500'));
+            card.classList.add('selected', 'border-orange-500');
+            selectedPlayer = name;
+            const btn = document.getElementById('btnVoteMVP');
+            btn.disabled = false;
+            btn.classList.replace('bg-gray-400', 'bg-orange-600');
+        }
+
+        document.getElementById('btnVoteMVP').addEventListener('click', function() {
+            if (selectedPlayer) {
+                alert(`¡Voto por ${selectedPlayer} registrado!`);
+                this.innerText = "¡GRACIAS!";
+                this.disabled = true;
+            }
+        });
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Inscripción enviada!');
+        });
+
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu feedback! Tus respuestas han sido enviadas.');
+        });
+    </script>
+</body>
+</html>
